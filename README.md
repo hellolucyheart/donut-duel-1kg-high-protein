@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/hellolucyheart/donut-duel-1kg-high-protein/rank.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
 [![reward](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/hellolucyheart/donut-duel-1kg-high-protein/reward.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
 
-A complete donut recipe for 1 kg of high-protein flour, as a deterministic pure-stdlib Python program: no network, no randomness, no dependencies; the same bytes every run.
+A complete donut recipe for 1 kg of high-protein flour, as a deterministic pure-stdlib Python program: no network, no randomness, no dependencies — the same bytes on every run.
 
-> **FLUFFY HIGH-PROTEIN DONUTS — 1 kg flour, makes ~24.** Dough holds ~153 g protein (1,000 g high-protein flour ≈ 130 g, 2 eggs ≈ 12 g, 300 ml milk ≈ 10 g). Knead 10 min, rest, knead in butter, proof 60 min at 28 °C, fry at 175 °C for 60–75 seconds a side. Two toppings — honey-vanilla glaze and cinnamon sugar — and three fail-proof tips: hold the oil at 175 °C, don't over-proof, and cool on a rack before glazing.
+> **FLUFFY HIGH-PROTEIN DONUTS — 1 kg flour, makes ~24.** The dough holds ~153 g protein (1,000 g high-protein flour ≈ 130 g, 2 eggs ≈ 12 g, 300 ml milk ≈ 10 g). Knead 10 min, rest, knead in the butter, proof 60 min at 28 °C, then fry at 175 °C for 60–75 seconds a side until deep golden. Two toppings — honey-vanilla glaze and cinnamon sugar — plus three fail-proof tips: hold the oil at 175 °C, don't over-proof, and cool on a rack before glazing.
 
 ## Run it
 
