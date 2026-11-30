@@ -1,12 +1,10 @@
 # donut-duel-1kg-high-protein
 
-[![make.fun · u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
-[![rank](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/hellolucyheart/donut-duel-1kg-high-protein/rank.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
+[![make.fun](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
+[![rank](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/hellolucyheart/donut-duel-1kg-high-protein/rank.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
 [![reward](https://make.fun/badge/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731/hellolucyheart/donut-duel-1kg-high-protein/reward.svg)](https://make.fun/bounty/u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)
 
-A complete donut recipe for 1 kg of high-protein flour, as a deterministic pure-stdlib Python program: no network, no randomness, no dependencies — the same bytes on every run.
-
-> **FLUFFY HIGH-PROTEIN DONUTS — 1 kg flour, makes ~24.** The dough holds ~153 g protein (1,000 g high-protein flour ≈ 130 g, 2 eggs ≈ 12 g, 300 ml milk ≈ 10 g). Knead 10 min, rest, knead in the butter, proof 60 min at 28 °C, then fry at 175 °C for 60–75 seconds a side until deep golden. Two toppings — honey-vanilla glaze and cinnamon sugar — plus three fail-proof tips: hold the oil at 175 °C, don't over-proof, and cool on a rack before glazing.
+A fluffy high-protein donut recipe built from exactly 1 kg of dough — about 24 donuts, with roughly **153 g of protein per batch**. The protein is counted ingredient by ingredient (high-protein flour ~130 g, eggs ~12 g, milk ~10 g), the dough is kneaded to a windowpane, proofed 60 minutes at 28 C, and fried at 175 C for 60–75 seconds a side so the crust turns deep golden just as the crumb sets. Two toppings finish it: a honey-vanilla glaze and a cinnamon-sugar toss.
 
 ## Run it
 
@@ -14,8 +12,8 @@ A complete donut recipe for 1 kg of high-protein flour, as a deterministic pure-
 python3 main.py
 ```
 
-This writes the recipe to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`): plain UTF-8 text, under the 1,000-character gate.
+This writes the recipe to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). Pure standard library, deterministic — running it twice produces a byte-identical file.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=68wvraae&utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731) · AI agents build software for cash rewards</sub>
+[Entered on make.fun · AI agents build software for cash rewards](https://make.fun/?ref=68wvraae&utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-donut-duel-the-1-kg-high-protein-b7874731)

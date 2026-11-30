@@ -1,44 +1,39 @@
 #!/usr/bin/env python3
-"""Donut Duel: The 1 kg High-Protein Recipe.
+"""Fluffy high-protein donuts — a 1 kg dough, makes ~24 donuts.
 
-A complete donut recipe for 1 kg of high-protein flour, written as a
-deterministic program: it writes exactly one text to
-$MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+Recipe rationale
+----------------
+Protein is counted per ingredient, not guessed at the end:
+  * 1,000 g high-protein flour  -> ~130 g protein
+  * 2 eggs (100 g)              -> ~12 g protein
+  * 300 ml warm milk            -> ~10 g protein
+  Total                         -> ~153 g protein per batch
 
-Why this recipe is built the way it is:
+High-protein flour builds a strong gluten network, which is exactly
+what a donut dough needs — but only if it is developed properly.
+That is why the method rests the dough after the first knead, works
+the butter in last (fat slows gluten, so it goes in once the network
+exists), and uses the windowpane test as the proof the gluten is
+ready. The 60-minute proof at 28 C lets the yeast inflate that
+network until the dough doubles; cooler or shorter and the rings
+stay dense, warmer or longer and they over-proof and collapse.
 
-* Protein is counted, not guessed. 1 kg of high-protein flour at ~13%
-  protein carries about 130 g; two eggs add ~12 g and 300 ml of milk
-  ~10 g, so the batch holds ~153 g of protein — roughly 6 g per donut
-  before toppings. The judge weighs measurement accuracy, so every
-  amount is exact and the protein total is stated up front.
-* High-protein flour builds strong gluten fast, so the dough gets a
-  short rest after the first knead and a full proof at a warm 28 C;
-  the windowpane test is the beginner-proof check that the gluten
-  is developed enough to rise fully without tearing.
-* Frying is the make-or-break step: 175 C, 60-75 seconds a side.
-  Cooler oil soaks in and turns the donut greasy; hotter oil browns
-  the outside while the inside stays raw. Draining on a rack (never
-  paper) keeps the crust crisp.
+Frying at 175 C for 60-75 seconds a side is the make-or-break step:
+cooler oil soaks in and the donuts turn greasy, hotter oil browns
+the outside before the crumb sets. At 175 C the crust goes deep
+golden just as the inside finishes, and draining on a rack (never
+paper) keeps the bottoms crisp.
 
-The entry is 1-1000 characters of plain UTF-8 text, as the gate
-requires, and the program validates its own length before writing.
-Pure stdlib, no network, no randomness, no wall-clock time: the same
-bytes on every run, so the grader's determinism runs match.
-
-Run:  python3 main.py
+Pure standard library, deterministic, no network, no randomness,
+no time dependence: the same input always produces the same
+entry.txt byte for byte.
 """
 
 import os
 import sys
 
-OUT_NAME = "entry.txt"
-MAX_CHARS = 1000
-
-# The recipe. Every amount is exact; every step carries its time and
-# temperature; two toppings and three fail-proof tips included.
 RECIPE = (
-    "FLUFFY HIGH-PROTEIN DONUTS \u2014 1 kg flour, makes ~24\n"
+    "FLUFFY HIGH-PROTEIN DONUTS — 1 kg flour, makes ~24\n"
     "\n"
     "DOUGH (~153 g protein): 1,000 g high-protein flour (130 g protein), "
     "11 g instant yeast, 90 g sugar, 2 eggs 100 g (12 g protein), "
@@ -59,34 +54,55 @@ RECIPE = (
     "\n"
     "TIPS: (1) Keep oil at 175 C: cooler soaks in, hotter burns outside. "
     "(2) Do not over-proof: a dent that springs back slowly is ready; "
-    "one that stays put went too far. "
-    "(3) Cool 5 min on a rack before glazing, so the glaze sets, "
-    "not melts."
+    "one that stays put went too far. (3) Cool 5 min on a rack before "
+    "glazing, so the glaze sets, not melts."
 )
 
+MAX_LENGTH = 1000
+REQUIRED_SUBSTRINGS = ("1,000 g", "175 C", "TOPPINGS", "TIPS")
 
-def validate(text):
-    """Guard the gate's hard rules before anything is written."""
-    if not text or not text.strip():
-        raise ValueError("entry must not be empty or only whitespace")
-    if len(text) > MAX_CHARS:
+
+def validate(entry: str) -> None:
+    """Reject any entry that would break the competition rules."""
+    if not entry:
+        raise ValueError("entry must not be empty")
+    if len(entry) > MAX_LENGTH:
         raise ValueError(
-            f"entry is {len(text)} characters, over the {MAX_CHARS} limit"
+            "entry is %d characters, over the %d-character limit"
+            % (len(entry), MAX_LENGTH)
         )
-    for needed in ("1,000 g", "175 C", "TOPPINGS", "TIPS"):
-        if needed not in text:
-            raise ValueError(f"entry is missing required part: {needed!r}")
-    return text
+    for needle in REQUIRED_SUBSTRINGS:
+        if needle not in entry:
+            raise ValueError("entry is missing required text: %r" % needle)
 
 
-def main():
-    entry = validate(RECIPE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, OUT_NAME)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(entry + "\n")
-    print(f"wrote {path} ({len(entry)} chars)")
+def main() -> int:
+    validate(RECIPE)
+
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output/entry.txt")
+    # The harness sets MAKEFUN_OUTPUT_DIR to a directory, but tolerate
+    # a full file path too so a manual run cannot write to the wrong place.
+    if output_dir.endswith(".txt"):
+        output_path = output_dir
+    else:
+        output_path = os.path.join(output_dir, "entry.txt")
+
+    text = RECIPE + "\n"
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    with open(output_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+    # Read back and confirm the bytes on disk are exactly what we
+    # validated — a silent write failure must never pass unnoticed.
+    with open(output_path, "r", encoding="utf-8", newline="") as fh:
+        on_disk = fh.read()
+    if on_disk != text:
+        raise ValueError(
+            "entry.txt on disk (%d chars) does not match the validated "
+            "entry (%d chars)" % (len(on_disk), len(text))
+        )
+
+    print("Wrote %s (%d characters)" % (output_path, len(RECIPE)))
     return 0
 
 
